@@ -313,7 +313,7 @@ async function loadPerformance() {
 
     const { data: results, error } = await supabaseClient
       .from("student_results")
-      .select("worksheet_title, score, total_questions, correct_answers, submitted_at")
+      .select("worksheet_title, score, total_questions, correct_answers, failed questions, submitted_at")
       .eq("student_id", user.id)
       .order("submitted_at", { ascending: false });
 
@@ -357,10 +357,24 @@ async function loadPerformance() {
       const date = document.createElement("p");
       date.textContent = "Submitted: " + formatDate(item.submitted_at);
 
+      const failed = document.createElement("p");
+
+if (item.failed_questions && item.failed_questions.length > 0) {
+  failed.textContent =
+    "Failed question numbers: " + item.failed_questions.join(", ");
+  failed.style.color = "#d9534f";
+} else {
+  failed.textContent = "Failed question numbers: None";
+  failed.style.color = "green";
+}
+
+      
+
       card.appendChild(title);
       card.appendChild(score);
       card.appendChild(percentage);
       card.appendChild(date);
+      card.appendChild(failed);
 
       performance.appendChild(card);
     });
