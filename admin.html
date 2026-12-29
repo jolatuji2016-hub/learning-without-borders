@@ -1753,6 +1753,7 @@ function viewStudentReport(studentId) {
             <th>Score</th>
             <th>Correct</th>
             <th>Status</th>
+            <th>Failed Questions</th>
             <th>Date</th>
           </tr>
         </thead>
@@ -1767,6 +1768,11 @@ function viewStudentReport(studentId) {
                 /
                 ${performanceEscapeHTML(r.total_questions)}
               </td>
+	<td>
+  ${r.failed_questions && r.failed_questions.length > 0
+    ? performanceEscapeHTML(r.failed_questions.join(", "))
+    : "None"}
+</td>
               <td>${performanceEscapeHTML(r.status || "Not available")}</td>
               <td>
                 ${r.submitted_at
