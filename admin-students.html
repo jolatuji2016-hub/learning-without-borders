@@ -140,7 +140,7 @@
             </thead>
             <tbody id="studentList">
                 <tr>
-                    <td colspan="4">Loading students...</td>
+                    <td colspan="5">Loading students...</td>
                 </tr>
             </tbody>
         </table>
@@ -160,7 +160,7 @@ async function loadStudents() {
     const list = document.getElementById("studentList");
 
     try {
-        list.innerHTML = '<tr><td colspan="4">Loading students...</td></tr>';
+        list.innerHTML = '<tr><td colspan="5">Loading students...</td></tr>';
 
         const {
             data: { session }
@@ -197,7 +197,7 @@ async function loadStudents() {
 
         if (students.length === 0) {
             list.innerHTML =
-                '<tr><td colspan="4">No students registered yet.</td></tr>';
+                '<tr><td colspan="5">No students registered yet.</td></tr>';
             return;
         }
 
@@ -216,7 +216,7 @@ async function loadStudents() {
 
     } catch (error) {
         list.innerHTML =
-            `<tr><td colspan="4">${error.message}</td></tr>`;
+            `<tr><td colspan="5">${error.message}</td></tr>`;
     }
 }
 
