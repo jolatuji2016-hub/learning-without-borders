@@ -229,6 +229,29 @@ const submissionResult = await submissionResponse.json();
 
 document.getElementById("totalSubmissions").textContent =
     submissionResult.total_submissions || 0;
+        const materialsResponse = await fetch(
+    `${SUPABASE_URL}/functions/v1/manage-learning-materials`,
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${session.access_token}`,
+            "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+            action: "admin_list_materials"
+        })
+    }
+);
+
+if (!materialsResponse.ok) {
+    throw new Error("Unable to load learning materials statistics.");
+}
+
+const materialsResult = await materialsResponse.json();
+
+document.getElementById("totalMaterials").textContent =
+    (materialsResult.materials || []).length;
         
     } catch (error) {
         console.error("Dashboard statistics:", error);
