@@ -131,6 +131,77 @@
 <script src="js/admin-auth.js"></script>
 <script src="js/admin-common.js"></script>
 
+
+async function registerStudent() {
+    const button = document.getElementById("registerStudentBtn");
+    const messageBox = document.getElementById("studentMessage");
+
+    try {
+        button.disabled = true;
+        button.textContent = "Registering...";
+
+        const {
+            data: { session }
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) {
+            throw new Error("Your admin session has expired. Please log in again.");
+        }
+
+        const payload = {
+            full_name: document.getElementById("studentName").value.trim(),
+            student_id: document.getElementById("studentId").value.trim(),
+            class_name: document.getElementById("studentClass").value,
+            email: document.getElementById("studentEmail").value.trim(),
+            password: document.getElementById("studentPassword").value
+        };
+
+        if (!payload.full_name || !payload.student_id ||
+            !payload.class_name || !payload.password) {
+            throw new Error("Enter the student's name, ID, class and password.");
+        }
+
+        if (payload.password.length < 8) {
+            throw new Error("Password must contain at least 8 characters.");
+        }
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/register-student`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${session.access_token}`,
+                    "apikey": SUPABASE_KEY
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Student registration failed.");
+        }
+
+        messageBox.textContent = "Student registered successfully!";
+        messageBox.style.color = "green";
+
+        ["studentName", "studentId", "studentEmail", "studentPassword"]
+            .forEach(id => document.getElementById(id).value = "");
+
+        await loadStudents();
+
+    } catch (error) {
+        messageBox.textContent = error.message;
+        messageBox.style.color = "red";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Register Student";
+    }
+}
+    
 <script>
 document.addEventListener("DOMContentLoaded", async function () {
 
