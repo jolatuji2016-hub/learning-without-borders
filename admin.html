@@ -457,10 +457,13 @@ async function logout() {
 
 // AUTO LOGOUT AFTER 5 MINUTES OF INACTIVITY
 let inactivityTimer;
+let adminLoggedIn = false;
 
 const INACTIVITY_LIMIT = 5 * 60 * 1000;
 
 function resetInactivityTimer() {
+  if (!adminLoggedIn) return;
+
   clearTimeout(inactivityTimer);
 
   inactivityTimer = setTimeout(async function() {
@@ -475,8 +478,8 @@ function resetInactivityTimer() {
     document.addEventListener(event, resetInactivityTimer, true);
   });
 
-// Start the timer
-resetInactivityTimer();
+
+
 
 function showLogin() {
   document.getElementById("loginSection").classList.remove("hidden");
@@ -1185,8 +1188,20 @@ async function checkSession() {
   }
 }
 
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT") showLogin();
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+  if (session) {
+    adminLoggedIn = true;
+    resetInactivityTimer();
+  } else {
+    adminLoggedIn = false;
+    clearTimeout(inactivityTimer);
+  }
+
+  if (event === "SIGNED_OUT") {
+    showLogin();
+  }
+
 });
 
 // =====================================
@@ -1903,7 +1918,6 @@ function toggleLoginPassword() {
   }
 }
 
-  
-</script>
+  </script>
 </body>
 </html>
