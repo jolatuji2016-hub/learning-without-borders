@@ -52,10 +52,70 @@
             <p>Register, view and manage student accounts.</p>
         </div>
 
-        <section class="card">
-            <h3>Student Management</h3>
-            <p>Student registration and management tools will appear here.</p>
-        </section>
+       
+<section class="card">
+
+    <h3>Register New Student</h3>
+    <p class="muted">Enter the student's details below.</p>
+
+    <form id="studentRegistrationForm">
+
+        <div class="form-group">
+            <label for="studentName">Student Full Name</label>
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter student's full name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="studentId">Student ID</label>
+            <input
+                type="text"
+                id="studentId"
+                placeholder="Enter unique student ID"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="studentClass">Class</label>
+            <select id="studentClass" required>
+                <option value="">Select class</option>
+                <option>Year 1</option>
+                <option>Year 2</option>
+                <option>Year 3</option>
+                <option>Year 4</option>
+                <option>Year 5</option>
+                <option>JSS 1</option>
+                <option>JSS 2</option>
+                <option>JSS 3</option>
+                <option>SS 1</option>
+                <option>SS 2</option>
+                <option>SS 3</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="studentPassword">Student Password</label>
+            <input
+                type="password"
+                id="studentPassword"
+                placeholder="Create student password"
+                minlength="8"
+                required>
+        </div>
+
+        <button type="submit" id="registerStudentBtn">
+            Register Student
+        </button>
+
+        <p id="studentMessage"></p>
+
+    </form>
+
+</section>
+
 
     </main>
 
