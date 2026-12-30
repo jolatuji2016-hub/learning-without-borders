@@ -313,7 +313,7 @@ async function loadPerformance() {
 
     const { data: results, error } = await supabaseClient
       .from("student_results")
-      .select("worksheet_title, score, total_questions, correct_answers, failed questions, submitted_at")
+ .select("worksheet_title, score, total_questions, correct_answers, failed_questions, submitted_at")
       .eq("student_id", user.id)
       .order("submitted_at", { ascending: false });
 
