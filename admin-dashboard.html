@@ -150,7 +150,60 @@
 <script src="js/admin-common.js"></script>
 
 <script>
+
+<script>
+async function loadDashboardStats() {
+    try {
+        const {
+            data: { session }
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) return;
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/manage-assignments`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${session.access_token}`,
+                    "apikey": SUPABASE_KEY
+                },
+                body: JSON.stringify({
+                    action: "list_students"
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load student statistics.");
+        }
+
+        const result = await response.json();
+
+        document.getElementById("totalStudents").textContent =
+            (result.students || []).length;
+
+    } catch (error) {
+        console.error("Dashboard statistics:", error);
+        document.getElementById("totalStudents").textContent = "Error";
+    }
+}
+
 document.addEventListener("DOMContentLoaded", async function () {
+    const allowed = await protectAdminPage();
+
+    if (!allowed) {
+        document.querySelector(".admin-layout").style.display = "none";
+        return;
+    }
+
+    document.querySelector(".admin-layout").style.display = "flex";
+
+    await loadDashboardStats();
+});
+</script>
+
     const allowed = await protectAdminPage();
 
     if (!allowed) {
