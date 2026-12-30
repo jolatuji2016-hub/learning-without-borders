@@ -455,6 +455,29 @@ async function logout() {
   showLogin();
 }
 
+// AUTO LOGOUT AFTER 5 MINUTES OF INACTIVITY
+let inactivityTimer;
+
+const INACTIVITY_LIMIT = 5 * 60 * 1000;
+
+function resetInactivityTimer() {
+  clearTimeout(inactivityTimer);
+
+  inactivityTimer = setTimeout(async function() {
+    alert("You have been logged out due to 5 minutes of inactivity.");
+    await logout();
+  }, INACTIVITY_LIMIT);
+}
+
+// Monitor user activity
+["mousemove", "mousedown", "keydown", "scroll", "touchstart", "click"]
+  .forEach(function(event) {
+    document.addEventListener(event, resetInactivityTimer, true);
+  });
+
+// Start the timer
+resetInactivityTimer();
+
 function showLogin() {
   document.getElementById("loginSection").classList.remove("hidden");
   document.getElementById("dashboard").classList.add("hidden");
