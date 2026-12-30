@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Learning Without Borders</title>
+
+    <link rel="stylesheet" href="css/admin-style.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="adminSidebar">
+
+        <div class="sidebar-brand">
+            <h2>Learning Without Borders</h2>
+            <p>Administrator Portal</p>
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li><a href="admin-dashboard.html">Dashboard</a></li>
+
+            <li><a href="admin-students.html">Students</a></li>
+
+            <li><a href="admin-worksheets.html">Worksheets</a></li>
+
+            <li><a href="admin-assignments.html">Assignments</a></li>
+
+            <li><a href="admin-materials.html">Learning Materials</a></li>
+
+            <li><a href="admin-performance.html">Student Performance</a></li>
+
+            <li><a href="admin-settings.html">Settings</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+    <div
+        class="sidebar-overlay hidden"
+        id="sidebarOverlay"
+        onclick="closeSidebar()">
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <button
+                class="menu-toggle"
+                onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <h2>Administrator Dashboard</h2>
+
+        </div>
+
+        <div class="page-heading">
+
+            <h2>Welcome, Administrator!</h2>
+
+            <p>Manage your school learning activities from one place.</p>
+
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Worksheets</p>
+                <h2 id="totalWorksheets">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Submissions</p>
+                <h2 id="totalSubmissions">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Learning Materials</p>
+                <h2 id="totalMaterials">—</h2>
+            </div>
+
+        </div>
+
+        <!-- QUICK ACCESS -->
+        <section class="card">
+
+            <h3>Quick Access</h3>
+
+            <p class="muted">
+                Select a section to manage your learning platform.
+            </p>
+
+            <div class="row">
+
+                <a href="admin-students.html">
+                    <button type="button">Manage Students</button>
+                </a>
+
+                <a href="admin-worksheets.html">
+                    <button type="button">Manage Worksheets</button>
+                </a>
+
+                <a href="admin-assignments.html">
+                    <button type="button">Manage Assignments</button>
+                </a>
+
+                <a href="admin-performance.html">
+                    <button type="button">View Performance</button>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h3>Platform Overview</h3>
+
+            <p>
+                Welcome to the Learning Without Borders administration
+                portal. Use the navigation menu to manage students,
+                worksheets, assignments, learning materials and
+                performance reports.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/admin-common.js"></script>
+
+</body>
+</html>
