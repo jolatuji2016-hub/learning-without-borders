@@ -298,6 +298,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     document.querySelector(".admin-layout").style.display = "flex";
+    document.getElementById("studentRegistrationForm")
+    .addEventListener("submit", async function(event) {
+        event.preventDefault();
+        await registerStudent();
+    });
+
+await loadStudents();
 
 });
 </script>
