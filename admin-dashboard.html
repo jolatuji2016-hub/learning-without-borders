@@ -182,6 +182,29 @@ async function loadDashboardStats() {
 
         document.getElementById("totalStudents").textContent =
             (result.students || []).length;
+        const worksheetResponse = await fetch(
+    `${SUPABASE_URL}/functions/v1/manage-worksheets`,
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${session.access_token}`,
+            "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+            action: "list_worksheets"
+        })
+    }
+);
+
+if (!worksheetResponse.ok) {
+    throw new Error("Unable to load worksheet statistics.");
+}
+
+const worksheetResult = await worksheetResponse.json();
+
+document.getElementById("totalWorksheets").textContent =
+    (worksheetResult.worksheets || []).length;
 
     } catch (error) {
         console.error("Dashboard statistics:", error);
