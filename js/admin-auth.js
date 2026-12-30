@@ -11,7 +11,7 @@ async function protectAdminPage() {
     } = await supabaseClient.auth.getSession();
 
     if (error || !session) {
-        window.location.href = "Admin.html";
+        window.location.href = "admin.html";
         return false;
     }
 
