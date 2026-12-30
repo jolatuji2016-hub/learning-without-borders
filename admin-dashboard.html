@@ -146,10 +146,9 @@
 
 </div>
 
+
 <script src="js/admin-auth.js"></script>
 <script src="js/admin-common.js"></script>
-
-<script>
 
 <script>
 async function loadDashboardStats() {
@@ -186,11 +185,13 @@ async function loadDashboardStats() {
 
     } catch (error) {
         console.error("Dashboard statistics:", error);
+
         document.getElementById("totalStudents").textContent = "Error";
     }
 }
 
 document.addEventListener("DOMContentLoaded", async function () {
+
     const allowed = await protectAdminPage();
 
     if (!allowed) {
@@ -201,17 +202,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector(".admin-layout").style.display = "flex";
 
     await loadDashboardStats();
-});
-</script>
 
-    const allowed = await protectAdminPage();
-
-    if (!allowed) {
-        document.querySelector(".admin-layout").style.display = "none";
-        return;
-    }
-
-    document.querySelector(".admin-layout").style.display = "flex";
 });
 </script>
 
