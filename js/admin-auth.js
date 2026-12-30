@@ -23,7 +23,7 @@ async function protectAdminPage() {
 
     if (adminError || !data) {
         await supabaseClient.auth.signOut();
-        window.location.href = "Admin.html";
+        window.location.href = "admin.html";
         return false;
     }
 
