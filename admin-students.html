@@ -215,29 +215,9 @@ async function loadStudents() {
             throw new Error(result.error || "Could not load students.");
         }
 
-        const students = result.students || [];
+allStudents = result.students || [];
 
-        list.innerHTML = "";
-
-        if (students.length === 0) {
-            list.innerHTML =
-                '<tr><td colspan="5">No students registered yet.</td></tr>';
-            return;
-        }
-
-        students.forEach((student, index) => {
-            const row = document.createElement("tr");
-
-           [
-    index + 1,
-    student.student_id,
-    student.full_name,
-    student.class_name
-].forEach(value => {
-    const cell = document.createElement("td");
-    cell.textContent = value ?? "";
-    row.appendChild(cell);
-});
+displayStudents(allStudents);
 
 // Actions column
 const actionCell = document.createElement("td");
