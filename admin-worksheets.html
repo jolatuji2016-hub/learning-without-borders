@@ -262,16 +262,33 @@ async function loadWorksheets() {
             return;
         }
 
-        list.innerHTML = allWorksheets.map((worksheet, index) => `
-            <tr>
-                <td>${index + 1}</td>
-                <td>${worksheet.title || ""}</td>
-                <td>${worksheet.subject || ""}</td>
-                <td>${worksheet.class_name || ""}</td>
-                <td>${worksheet.topic || ""}</td>
-                <td>${worksheet.status || "Draft"}</td>
-            </tr>
-        `).join("");
+       list.innerHTML = allWorksheets.map((worksheet, index) => `
+    <tr>
+        <td>${index + 1}</td>
+        <td>${worksheet.title || ""}</td>
+        <td>${worksheet.subject || ""}</td>
+        <td>${worksheet.class_name || ""}</td>
+        <td>${worksheet.topic || ""}</td>
+        <td>${worksheet.status || "Draft"}</td>
+        <td>
+            <button type="button"
+                onclick="editWorksheet('${worksheet.id}')">
+                Edit
+            </button>
+
+            <button type="button"
+                class="secondary"
+                onclick="manageQuestions('${worksheet.id}')">
+                Questions
+            </button>
+
+            <button type="button"
+                onclick="publishWorksheet('${worksheet.id}')">
+                Publish
+            </button>
+        </td>
+    </tr>
+`).join("");
 
     } catch (error) {
         console.error("Load worksheets:", error);
