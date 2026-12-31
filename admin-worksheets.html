@@ -348,7 +348,7 @@ async function manageQuestions(worksheetId) {
             throw new Error(result.error || "Could not load questions.");
         }
 
-        const questions = result.questions || [];
+     allQuestions = result.questions || [];
 
         if (questions.length === 0) {
             container.innerHTML = "<p>No questions have been added to this worksheet yet.</p>";
