@@ -209,6 +209,80 @@ async function createWorksheet() {
     }
 }
 
+let allWorksheets = [];
+
+async function loadWorksheets() {
+    const list = document.getElementById("worksheetList");
+
+    try {
+        list.innerHTML = `
+            <tr>
+                <td colspan="6">Loading worksheets...</td>
+            </tr>
+        `;
+
+        const {
+            data: { session }
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) {
+            throw new Error("Admin session expired. Please log in again.");
+        }
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/manage-worksheets`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${session.access_token}`,
+                    "apikey": SUPABASE_KEY
+                },
+                body: JSON.stringify({
+                    action: "list_worksheets"
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not load worksheets.");
+        }
+
+        allWorksheets = result.worksheets || [];
+
+        if (allWorksheets.length === 0) {
+            list.innerHTML = `
+                <tr>
+                    <td colspan="6">No worksheets created yet.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        list.innerHTML = allWorksheets.map((worksheet, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${worksheet.title || ""}</td>
+                <td>${worksheet.subject || ""}</td>
+                <td>${worksheet.class_name || ""}</td>
+                <td>${worksheet.topic || ""}</td>
+                <td>${worksheet.status || "Draft"}</td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        console.error("Load worksheets:", error);
+
+        list.innerHTML = `
+            <tr>
+                <td colspan="6">Error: ${error.message}</td>
+            </tr>
+        `;
+    }
+}
+    
 document.addEventListener("DOMContentLoaded", async function () {
 
     const allowed = await protectAdminPage();
