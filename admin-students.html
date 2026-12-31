@@ -125,6 +125,13 @@
 
    <section class="card">
     <h3>Registered Students</h3>
+       <div class="form-group">
+    <input
+        type="text"
+        id="studentSearch"
+        placeholder="Search by student name or ID..."
+        oninput="filterStudents()">
+</div>
     <p class="muted">View all students registered on the platform.</p>
 
     <div class="table-container">
@@ -156,6 +163,23 @@
 <script src="js/admin-common.js"></script>
 
 <script>
+
+let allStudents = [];
+
+function filterStudents() {
+    const searchValue = document
+        .getElementById("studentSearch")
+        .value.toLowerCase()
+        .trim();
+
+    const filteredStudents = allStudents.filter(student =>
+        student.full_name.toLowerCase().includes(searchValue) ||
+        student.student_id.toLowerCase().includes(searchValue)
+    );
+
+    displayStudents(filteredStudents);
+}
+    
 async function loadStudents() {
     const list = document.getElementById("studentList");
 
