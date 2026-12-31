@@ -488,6 +488,51 @@ async function deleteStudent(student) {
     });
 }
     
+
+function exportStudents() {
+    if (allStudents.length === 0) {
+        alert("There are no student records to export.");
+        return;
+    }
+
+    const headers = [
+        "Student ID",
+        "Full Name",
+        "Class"
+    ];
+
+    const rows = allStudents.map(student => [
+        student.student_id,
+        student.full_name,
+        student.class_name
+    ]);
+
+    const csvContent = [headers, ...rows]
+        .map(row =>
+            row.map(value =>
+                `"${String(value ?? "").replace(/"/g, '""')}"`
+            ).join(",")
+        )
+        .join("\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "student-records.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+}
+
     
 async function registerStudent() {
     const button = document.getElementById("registerStudentBtn");
