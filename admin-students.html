@@ -238,6 +238,20 @@ resetButton.onclick = function () {
 };
 
 actionCell.appendChild(resetButton);
+
+// Delete Student button
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete";
+deleteButton.type = "button";
+deleteButton.style.marginLeft = "5px";
+deleteButton.style.backgroundColor = "#dc3545";
+deleteButton.style.color = "white";
+
+deleteButton.onclick = function () {
+    deleteStudent(student);
+};
+
+actionCell.appendChild(deleteButton);
 row.appendChild(actionCell);
             
 list.appendChild(row);
