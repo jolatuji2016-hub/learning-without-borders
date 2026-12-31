@@ -226,8 +226,20 @@ editButton.onclick = function () {
 };
 
 actionCell.appendChild(editButton);
-row.appendChild(actionCell);
 
+// Reset Password button
+const resetButton = document.createElement("button");
+resetButton.textContent = "Reset Password";
+resetButton.type = "button";
+resetButton.style.marginLeft = "5px";
+
+resetButton.onclick = function () {
+    resetStudentPassword(student);
+};
+
+actionCell.appendChild(resetButton);
+row.appendChild(actionCell);
+            
 list.appendChild(row);
         });
 
