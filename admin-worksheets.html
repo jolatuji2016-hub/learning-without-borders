@@ -352,12 +352,12 @@ async function manageQuestions(worksheetId) {
 
      allQuestions = result.questions || [];
 
-        if (questions.length === 0) {
+      if (allQuestions.length === 0) {
             container.innerHTML = "<p>No questions have been added to this worksheet yet.</p>";
             return;
         }
 
-        container.innerHTML = questions.map(q => `
+       container.innerHTML = allQuestions.map(q => `
             <div class="card">
                 <h4>Question ${q.question_number}</h4>
                 <p>${escapeHTML(q.question_text)}</p>
