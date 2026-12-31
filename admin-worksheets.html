@@ -50,6 +50,54 @@
                 Create, edit, publish and manage your worksheets.
             </p>
 
+            
+<div id="worksheetMessage" class="hidden"></div>
+
+<section class="card">
+    <h3>Create New Worksheet</h3>
+
+    <div class="form-group">
+        <label for="worksheetTitle">Worksheet Title</label>
+        <input type="text" id="worksheetTitle"
+            placeholder="Enter worksheet title">
+    </div>
+
+    <div class="form-group">
+        <label for="worksheetSubject">Subject</label>
+        <input type="text" id="worksheetSubject"
+            placeholder="Enter subject">
+    </div>
+
+    <div class="form-group">
+        <label for="worksheetClass">Class</label>
+        <input type="text" id="worksheetClass"
+            placeholder="e.g. Grade 6, SS2, JSS1">
+    </div>
+
+    <div class="form-group">
+        <label for="worksheetTopic">Topic</label>
+        <input type="text" id="worksheetTopic"
+            placeholder="Enter topic">
+    </div>
+
+    <div class="form-group">
+        <label for="worksheetInstructions">Instructions</label>
+        <textarea id="worksheetInstructions"
+            placeholder="Enter instructions for students"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="worksheetPassMark">Pass Mark (%)</label>
+        <input type="number" id="worksheetPassMark"
+            min="0" max="100" value="50">
+    </div>
+
+    <button type="button" onclick="createWorksheet()">
+        Create Worksheet
+    </button>
+</section>
+
+
         </section>
 
     </main>
