@@ -250,9 +250,13 @@ async function loadStudents() {
             throw new Error(result.error || "Could not load students.");
         }
 
-        allStudents = result.students || [];
+       allStudents = result.students || [];
 
-        displayStudents(allStudents);
+// Update total students
+document.getElementById("totalStudents").textContent =
+    allStudents.length;
+
+displayStudents(allStudents);
 
     } catch (error) {
         console.error("Load students error:", error);
