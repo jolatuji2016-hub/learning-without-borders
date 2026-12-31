@@ -131,6 +131,20 @@
         id="studentSearch"
         placeholder="Search by student name or ID..."
         oninput="filterStudents()">
+<select id="classFilter" onchange="filterStudents()">
+    <option value="">All Classes</option>
+    <option value="Year 1">Year 1</option>
+    <option value="Year 2">Year 2</option>
+    <option value="Year 3">Year 3</option>
+    <option value="Year 4">Year 4</option>
+    <option value="Year 5">Year 5</option>
+    <option value="JSS 1">JSS 1</option>
+    <option value="JSS 2">JSS 2</option>
+    <option value="JSS 3">JSS 3</option>
+    <option value="SS 1">SS 1</option>
+    <option value="SS 2">SS 2</option>
+    <option value="SS 3">SS 3</option>
+</select>
 </div>
     <p class="muted">View all students registered on the platform.</p>
 
@@ -172,15 +186,26 @@ function filterStudents() {
         .value.toLowerCase()
         .trim();
 
-    const filteredStudents = allStudents.filter(student =>
-        student.full_name.toLowerCase().includes(searchValue) ||
-        student.student_id.toLowerCase().includes(searchValue)
-    );
+    const selectedClass = document
+        .getElementById("classFilter")
+        .value;
+
+    const filteredStudents = allStudents.filter(student => {
+        const matchesSearch =
+            student.full_name.toLowerCase().includes(searchValue) ||
+            student.student_id.toLowerCase().includes(searchValue);
+
+        const matchesClass =
+            selectedClass === "" ||
+            student.class_name === selectedClass;
+
+        return matchesSearch && matchesClass;
+    });
 
     displayStudents(filteredStudents);
 }
-    
 
+    
 async function loadStudents() {
     const list = document.getElementById("studentList");
 
