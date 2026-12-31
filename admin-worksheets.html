@@ -284,7 +284,6 @@ async function loadWorksheets() {
 }
     
 document.addEventListener("DOMContentLoaded", async function () {
-
     const allowed = await protectAdminPage();
 
     if (!allowed) {
@@ -294,6 +293,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     document.querySelector(".admin-layout").style.display = "flex";
 
+    await loadWorksheets();
 });
 </script>
 
