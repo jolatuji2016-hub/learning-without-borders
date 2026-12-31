@@ -222,6 +222,7 @@ async function createWorksheet() {
 }
 
 let allWorksheets = [];
+let allQuestions = [];
 
 async function loadWorksheets() {
     const list = document.getElementById("worksheetList");
@@ -382,6 +383,106 @@ async function manageQuestions(worksheetId) {
     }
 }
 
+async function editQuestion(questionId) {
+    const question = allQuestions.find(q => q.id === questionId);
+
+    if (!question) {
+        alert("Question not found.");
+        return;
+    }
+
+    const questionNumber = prompt(
+        "Enter question number:",
+        question.question_number
+    );
+
+    if (questionNumber === null) return;
+
+    const questionText = prompt(
+        "Enter question text:",
+        question.question_text
+    );
+
+    if (questionText === null) return;
+
+    const marks = prompt(
+        "Enter marks:",
+        question.marks
+    );
+
+    if (marks === null) return;
+
+    const correctAnswer = prompt(
+        "Enter correct answer:",
+        question.correct_answer
+    );
+
+    if (correctAnswer === null) return;
+
+    let options = question.options;
+
+    if (question.question_type === "mcq") {
+        options = {};
+
+        for (const letter of ["A", "B", "C", "D"]) {
+            const option = prompt(
+                `Enter option ${letter}:`,
+                question.options?.[letter] || ""
+            );
+
+            if (option === null) return;
+
+            options[letter] = option;
+        }
+    }
+
+    try {
+        const {
+            data: { session }
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) {
+            throw new Error("Admin session expired. Please log in again.");
+        }
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/manage-worksheets`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${session.access_token}`,
+                    "apikey": SUPABASE_KEY
+                },
+                body: JSON.stringify({
+                    action: "update_question",
+                    question_id: questionId,
+                    updates: {
+                        question_number: Number(questionNumber),
+                        question_text: questionText.trim(),
+                        marks: Number(marks),
+                        correct_answer: correctAnswer.trim(),
+                        options: options
+                    }
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not update question.");
+        }
+
+        alert("Question updated successfully!");
+
+        await manageQuestions(question.worksheet_id);
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+    
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
