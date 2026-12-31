@@ -108,6 +108,83 @@
 <script src="js/admin-common.js"></script>
 
 <script>
+    
+function showWorksheetMessage(text, error = false) {
+    const box = document.getElementById("worksheetMessage");
+
+    box.textContent = text;
+    box.style.padding = "12px";
+    box.style.margin = "10px 0";
+    box.style.borderRadius = "6px";
+    box.style.background = error ? "#fee2e2" : "#dcfce7";
+    box.style.color = error ? "#991b1b" : "#166534";
+    box.classList.remove("hidden");
+}
+
+async function createWorksheet() {
+    try {
+        const {
+            data: { session }
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) {
+            throw new Error("Admin session expired. Please log in again.");
+        }
+
+        const payload = {
+            action: "create_worksheet",
+            title: document.getElementById("worksheetTitle").value.trim(),
+            subject: document.getElementById("worksheetSubject").value.trim(),
+            class_name: document.getElementById("worksheetClass").value.trim(),
+            topic: document.getElementById("worksheetTopic").value.trim(),
+            instructions: document.getElementById("worksheetInstructions").value.trim(),
+            pass_mark: Number(document.getElementById("worksheetPassMark").value)
+        };
+
+        if (!payload.title || !payload.subject || !payload.class_name) {
+            throw new Error("Enter the worksheet title, subject and class.");
+        }
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/manage-worksheets`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${session.access_token}`,
+                    "apikey": SUPABASE_KEY
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not create worksheet.");
+        }
+
+        showWorksheetMessage("Worksheet created successfully! It is currently a draft.");
+
+        [
+            "worksheetTitle",
+            "worksheetSubject",
+            "worksheetClass",
+            "worksheetTopic",
+            "worksheetInstructions"
+        ].forEach(id => {
+            document.getElementById(id).value = "";
+        });
+
+        document.getElementById("worksheetPassMark").value = 50;
+
+        await loadWorksheets();
+
+    } catch (error) {
+        showWorksheetMessage(error.message, true);
+    }
+}
+
 document.addEventListener("DOMContentLoaded", async function () {
 
     const allowed = await protectAdminPage();
