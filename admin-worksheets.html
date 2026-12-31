@@ -116,7 +116,7 @@
 
             <tbody id="worksheetList">
                 <tr>
-                    <td colspan="6">Loading worksheets...</td>
+                    <td colspan="7">Loading worksheets...</td>
                 </tr>
             </tbody>
         </table>
@@ -218,7 +218,7 @@ async function loadWorksheets() {
     try {
         list.innerHTML = `
             <tr>
-                <td colspan="6">Loading worksheets...</td>
+                <td colspan="7">Loading worksheets...</td>
             </tr>
         `;
 
@@ -256,7 +256,7 @@ async function loadWorksheets() {
         if (allWorksheets.length === 0) {
             list.innerHTML = `
                 <tr>
-                    <td colspan="6">No worksheets created yet.</td>
+                    <td colspan="7">No worksheets created yet.</td>
                 </tr>
             `;
             return;
@@ -295,7 +295,7 @@ async function loadWorksheets() {
 
         list.innerHTML = `
             <tr>
-                <td colspan="6">Error: ${error.message}</td>
+                <td colspan="7">Error: ${error.message}</td>
             </tr>
         `;
     }
