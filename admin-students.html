@@ -204,14 +204,31 @@ async function loadStudents() {
         students.forEach((student, index) => {
             const row = document.createElement("tr");
 
-            [index + 1, student.student_id, student.full_name, student.class_name]
-                .forEach(value => {
-                    const cell = document.createElement("td");
-                    cell.textContent = value ?? "";
-                    row.appendChild(cell);
-                });
+           [
+    index + 1,
+    student.student_id,
+    student.full_name,
+    student.class_name
+].forEach(value => {
+    const cell = document.createElement("td");
+    cell.textContent = value ?? "";
+    row.appendChild(cell);
+});
 
-            list.appendChild(row);
+// Actions column
+const actionCell = document.createElement("td");
+
+const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+editButton.type = "button";
+editButton.onclick = function () {
+    editStudent(student);
+};
+
+actionCell.appendChild(editButton);
+row.appendChild(actionCell);
+
+list.appendChild(row);
         });
 
     } catch (error) {
