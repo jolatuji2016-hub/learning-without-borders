@@ -451,6 +451,60 @@ async function deleteStudent(student) {
         alert(error.message);
     }
 }
+
+    function displayStudents(students) {
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    if (students.length === 0) {
+        list.innerHTML =
+            '<tr><td colspan="5">No matching students found.</td></tr>';
+        return;
+    }
+
+    students.forEach((student, index) => {
+        const row = document.createElement("tr");
+
+        [
+            index + 1,
+            student.student_id,
+            student.full_name,
+            student.class_name
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "";
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.type = "button";
+        editButton.onclick = () => editStudent(student);
+        actionCell.appendChild(editButton);
+
+        const resetButton = document.createElement("button");
+        resetButton.textContent = "Reset Password";
+        resetButton.type = "button";
+        resetButton.style.marginLeft = "5px";
+        resetButton.onclick = () => resetStudentPassword(student);
+        actionCell.appendChild(resetButton);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.type = "button";
+        deleteButton.style.marginLeft = "5px";
+        deleteButton.style.backgroundColor = "#dc3545";
+        deleteButton.style.color = "white";
+        deleteButton.onclick = () => deleteStudent(student);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+        list.appendChild(row);
+    });
+}
+    
     
 async function registerStudent() {
     const button = document.getElementById("registerStudentBtn");
