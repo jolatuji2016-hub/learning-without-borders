@@ -311,6 +311,86 @@ async function loadWorksheets() {
         `;
     }
 }
+
+async function manageQuestions(worksheetId) {
+    const container = document.getElementById("questionList");
+
+    try {
+        container.innerHTML = "<p>Loading questions...</p>";
+
+        const {
+            data: { session }
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) {
+            throw new Error("Admin session expired. Please log in again.");
+        }
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/manage-worksheets`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${session.access_token}`,
+                    "apikey": SUPABASE_KEY
+                },
+                body: JSON.stringify({
+                    action: "list_questions",
+                    worksheet_id: worksheetId
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not load questions.");
+        }
+
+        const questions = result.questions || [];
+
+        if (questions.length === 0) {
+            container.innerHTML = "<p>No questions have been added to this worksheet yet.</p>";
+            return;
+        }
+
+        container.innerHTML = questions.map(q => `
+            <div class="card">
+                <h4>Question ${q.question_number}</h4>
+                <p>${escapeHTML(q.question_text)}</p>
+                <p class="muted">
+                    Type: ${escapeHTML(q.question_type)}
+                    | Marks: ${escapeHTML(q.marks)}
+                </p>
+                <button type="button"
+                    onclick="editQuestion('${q.id}')">
+                    Edit Question
+                </button>
+                <button type="button"
+                    class="danger"
+                    onclick="deleteQuestion('${q.id}')">
+                    Delete Question
+                </button>
+            </div>
+        `).join("");
+
+        container.scrollIntoView({ behavior: "smooth" });
+
+    } catch (error) {
+        container.innerHTML = `<p>${escapeHTML(error.message)}</p>`;
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[character]));
+}
     
 document.addEventListener("DOMContentLoaded", async function () {
     const allowed = await protectAdminPage();
